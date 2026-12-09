@@ -1,0 +1,19 @@
+# Terraform: state holds the generated DB password. Never commit it.
+terraform/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+terraform/terraform.tfvars
+# Keep terraform/.terraform.lock.hcl (pins the provider versions).
+
+# Course-provided client binary (copy it into client/ before deploying)
+client/http-client
+
+# Credentials
+*.json.key
+*-key.json
+.env
+
+__pycache__/
+*.pyc
+.venv/

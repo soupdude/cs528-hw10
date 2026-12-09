@@ -1,0 +1,2 @@
+>>> 00:57:03.170 stopping hw10-web-a in us-central1-b
+stop_epoch=1796777823.162 vm=hw10-web-a zone=us-central1-b

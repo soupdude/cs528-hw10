@@ -1,0 +1,44 @@
+== 200 OK
+$ curl -i -H X-country:\ Canada -H X-client-IP:\ 203.0.113.190 -H X-gender:\ Female -H X-age:\ 17-25 -H X-income:\ 20k-40k -H X-time:\ 2026-12-09\ 00:00:00 http://34.56.159.4/12k-files/5.html
+  [PASS] GET existing file: expected 200, got 200  X-Zone: us-central1-b  body: file_11421.txt file_11817.txt file_2219.txt file_5774.txt fi
+$ curl -i -H X-country:\ Germany -H X-client-IP:\ 203.0.113.158 -H X-gender:\ Female -H X-age:\ 17-25 -H X-income:\ 20k-40k -H X-time:\ 2026-12-09\ 00:00:00 http://34.56.159.4/file_17.txt
+  [PASS] GET existing file (txt name): expected 200, got 200  X-Zone: us-central1-b  body: file_5094.txt file_6967.txt file_7586.txt file_7427.txt file
+$ curl -i -H X-country:\ Japan -H X-client-IP:\ 203.0.113.111 -H X-gender:\ Female -H X-age:\ 17-25 -H X-income:\ 20k-40k -H X-time:\ 2026-12-09\ 00:00:00 -X POST -H Content-Type:\ application/json -d \{\"file\":\"file_5.txt\"\} http://34.56.159.4/
+  [PASS] POST existing file: expected 200, got 200  X-Zone: us-central1-c  body: file_11421.txt file_11817.txt file_2219.txt file_5774.txt fi
+== 404 Not Found
+$ curl -i -H X-country:\ Canada -H X-client-IP:\ 203.0.113.236 -H X-gender:\ Female -H X-age:\ 17-25 -H X-income:\ 20k-40k -H X-time:\ 2026-12-09\ 00:00:00 http://34.56.159.4/12k-files/999999.html
+  [PASS] GET missing file: expected 404, got 404  X-Zone: us-central1-b  body: File not found 
+$ curl -i -H X-country:\ Canada -H X-client-IP:\ 203.0.113.214 -H X-gender:\ Female -H X-age:\ 17-25 -H X-income:\ 20k-40k -H X-time:\ 2026-12-09\ 00:00:00 -X POST -H Content-Type:\ application/json -d \{\"file\":\"nope.txt\"\} http://34.56.159.4/
+  [PASS] POST missing file: expected 404, got 404  X-Zone: us-central1-b  body: File not found 
+== 501 Not Implemented
+$ curl -i -H X-country:\ Canada -H X-client-IP:\ 203.0.113.8 -H X-gender:\ Female -H X-age:\ 17-25 -H X-income:\ 20k-40k -H X-time:\ 2026-12-09\ 00:00:00 -X PUT http://34.56.159.4/12k-files/5.html
+  [PASS] PUT: expected 501, got 501  X-Zone: us-central1-b  body: Not implemented 
+$ curl -i -H X-country:\ Canada -H X-client-IP:\ 203.0.113.170 -H X-gender:\ Female -H X-age:\ 17-25 -H X-income:\ 20k-40k -H X-time:\ 2026-12-09\ 00:00:00 -X DELETE http://34.56.159.4/12k-files/5.html
+  [PASS] DELETE: expected 501, got 501  X-Zone: us-central1-c  body: Not implemented 
+$ curl -i -H X-country:\ Canada -H X-client-IP:\ 203.0.113.30 -H X-gender:\ Female -H X-age:\ 17-25 -H X-income:\ 20k-40k -H X-time:\ 2026-12-09\ 00:00:00 -X CONNECT http://34.56.159.4/12k-files/5.html
+  [PASS] CONNECT: expected 501, got 501  X-Zone: us-central1-b  body: Not implemented 
+$ curl -i -H X-country:\ Canada -H X-client-IP:\ 203.0.113.161 -H X-gender:\ Female -H X-age:\ 17-25 -H X-income:\ 20k-40k -H X-time:\ 2026-12-09\ 00:00:00 -X OPTIONS http://34.56.159.4/12k-files/5.html
+  [PASS] OPTIONS: expected 501, got 501  X-Zone: us-central1-b  body: Not implemented 
+$ curl -i -H X-country:\ Canada -H X-client-IP:\ 203.0.113.212 -H X-gender:\ Female -H X-age:\ 17-25 -H X-income:\ 20k-40k -H X-time:\ 2026-12-09\ 00:00:00 -X TRACE http://34.56.159.4/12k-files/5.html
+  [PASS] TRACE: expected 501, got 501  X-Zone: us-central1-c  body: Not implemented 
+$ curl -i -H X-country:\ Canada -H X-client-IP:\ 203.0.113.132 -H X-gender:\ Female -H X-age:\ 17-25 -H X-income:\ 20k-40k -H X-time:\ 2026-12-09\ 00:00:00 -X PATCH http://34.56.159.4/12k-files/5.html
+  [PASS] PATCH: expected 501, got 501  X-Zone: us-central1-c  body: Not implemented 
+$ curl -i -H X-country:\ Canada -H X-client-IP:\ 203.0.113.76 -H X-gender:\ Female -H X-age:\ 17-25 -H X-income:\ 20k-40k -H X-time:\ 2026-12-09\ 00:00:00 -I http://34.56.159.4/12k-files/5.html
+  [PASS] HEAD (curl -I, no body): expected 501, got 501  X-Zone: us-central1-b  body: <none>
+== 400 forbidden country (also sent to Pub/Sub)
+$ curl -i -H X-country:\ North\ Korea -H X-client-IP:\ 203.0.113.211 -H X-gender:\ Female -H X-age:\ 17-25 -H X-income:\ 20k-40k -H X-time:\ 2026-12-09\ 00:00:00 http://34.56.159.4/12k-files/5.html
+  [PASS] GET from North Korea: expected 400, got 400  X-Zone: us-central1-b  body: Permission denied 
+$ curl -i -H X-country:\ Iran -H X-client-IP:\ 203.0.113.92 -H X-gender:\ Female -H X-age:\ 17-25 -H X-income:\ 20k-40k -H X-time:\ 2026-12-09\ 00:00:00 http://34.56.159.4/12k-files/6.html
+  [PASS] GET from Iran: expected 400, got 400  X-Zone: us-central1-c  body: Permission denied 
+$ curl -i -H X-country:\ Syria -H X-client-IP:\ 203.0.113.174 -H X-gender:\ Female -H X-age:\ 17-25 -H X-income:\ 20k-40k -H X-time:\ 2026-12-09\ 00:00:00 -X POST -H Content-Type:\ application/json -d \{\"file\":\"file_7.txt\"\} http://34.56.159.4/
+  [PASS] POST from Syria: expected 400, got 400  X-Zone: us-central1-c  body: Permission denied 
+== Both backends answer (new connection per request)
+  request 1 -> X-Zone: us-central1-b
+  request 2 -> X-Zone: us-central1-c
+  request 3 -> X-Zone: us-central1-b
+  request 4 -> X-Zone: us-central1-b
+  request 5 -> X-Zone: us-central1-b
+  request 6 -> X-Zone: us-central1-c
+  request 7 -> X-Zone: us-central1-c
+  request 8 -> X-Zone: us-central1-b
+== 15 passed, 0 failed

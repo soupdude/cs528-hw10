@@ -1,0 +1,9 @@
+# Web server dependencies (Python 3.11 on Debian 12). Pinned for reproducible VMs.
+google-cloud-storage==3.18.0
+google-cloud-pubsub==2.44.0
+google-cloud-logging==3.17.2
+google-cloud-secret-manager==2.34.0
+cloud-sql-python-connector[pymysql]==1.24.2
+# PyMySQL 1.2.x fails caching_sha2_password full auth against Cloud SQL (seen in HW6); 1.1.x works.
+PyMySQL==1.1.3
+SQLAlchemy==2.0.59

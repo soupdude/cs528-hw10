@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars (git-ignored) and adjust.
+project_id    = "project-f131ec20-0df6-4cfa-bf0"
+data_bucket   = "cs528-12kfiles-bucket-thomas" # HW2 bucket, reused read-only
+data_prefix   = "12k-files/"
+region        = "us-central1"
+web_zones     = ["us-central1-b", "us-central1-c"]
+listener_zone = "us-central1-a"

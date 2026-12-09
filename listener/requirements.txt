@@ -1,0 +1,6 @@
+# Listener VM dependencies (listener.py, plus show_db.py for the database tables).
+google-cloud-pubsub==2.44.0
+google-cloud-secret-manager==2.34.0
+cloud-sql-python-connector[pymysql]==1.24.2
+PyMySQL==1.1.3
+SQLAlchemy==2.0.59

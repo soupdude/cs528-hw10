@@ -1,0 +1,33 @@
+================ FAILOVER REPORT ================
+Requests: 207 total, 60 before the stop, 147 after
+Stop command issued at 00:57:03.162 for the VM in us-central1-b
+
+Before the stop (both backends):
+  us-central1-b      29  (48%)
+  us-central1-c      31  (52%)
+
+After the stop: 12 errors/timeouts, 2 responses still from us-central1-b
+  00:57:06.228  ERR  ConnectionRefusedError: [Errno 111] Connection refused
+  00:57:06.728  ERR  timeout: timed out
+  00:57:08.732  ERR  timeout: timed out
+  00:57:12.235  ERR  timeout: timed out
+  00:57:14.238  ERR  timeout: timed out
+  00:57:16.742  ERR  timeout: timed out
+  00:57:18.745  ERR  timeout: timed out
+  00:57:21.248  ERR  timeout: timed out
+  00:57:23.752  ERR  timeout: timed out
+  00:57:25.755  ERR  timeout: timed out
+  00:57:27.758  ERR  timeout: timed out
+  00:57:32.761  ERR  timeout: timed out
+
+Last response from us-central1-b: 00:57:05.228
+First error: 00:57:06.228   Last error: 00:57:32.761   Error window: 26.5 s
+Traffic settled on us-central1-c at 00:57:34.764: failover took 31.6 s after the stop command
+HW8 target (< 60 s): MET
+
+After failover: 117 requests, 117 OK, all from: us-central1-c
+INSTANCE: ['hw10-web-b']
+HEALTH_STATE: ['HEALTHY']
+
+INSTANCE: 
+HEALTH_STATE: 

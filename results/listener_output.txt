@@ -1,0 +1,7 @@
+== Pub/Sub listener output on hw10-listener (journalctl -u hw10-listener)
+Using private SSH key [/home/alanijahleelthomas/.ssh/google_compute_engine] to log in.
+2026-12-09T00:49:23+00:00 hw10-listener systemd[1]: Started hw10-listener.service - CS528 HW10 forbidden-request listener.
+2026-12-09T00:49:29+00:00 hw10-listener python[2431]: Listening on projects/project-f131ec20-0df6-4cfa-bf0/subscriptions/hw10-forbidden-sub
+2026-12-09T00:54:00+00:00 hw10-listener python[2431]: FORBIDDEN request from North Korea for /12k-files/5.html (client 203.0.113.211, served by us-central1-b)
+2026-12-09T00:54:00+00:00 hw10-listener python[2431]: FORBIDDEN request from Iran for /12k-files/6.html (client 203.0.113.92, served by us-central1-c)
+2026-12-09T00:54:01+00:00 hw10-listener python[2431]: FORBIDDEN request from Syria for / (client 203.0.113.174, served by us-central1-c)

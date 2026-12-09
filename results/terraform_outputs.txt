@@ -1,0 +1,19 @@
+backend_service = "hw10-web-backend"
+code_bucket = "project-f131ec20-0df6-4cfa-bf0-hw10-code"
+db_connection_name = "project-f131ec20-0df6-4cfa-bf0:us-central1:hw10-db-811d"
+db_instance = "hw10-db-811d"
+http_client_uploaded = true
+lb_ip = "34.56.159.4"
+listener_vm = {
+  "name" = "hw10-listener"
+  "zone" = "us-central1-a"
+}
+pubsub = {
+  "subscription" = "hw10-forbidden-sub"
+  "topic" = "hw10-forbidden-requests"
+}
+region = "us-central1"
+web_vms = {
+  "hw10-web-a" = "us-central1-b"
+  "hw10-web-b" = "us-central1-c"
+}

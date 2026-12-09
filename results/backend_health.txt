@@ -1,0 +1,5 @@
+INSTANCE: ['hw10-web-b']
+HEALTH_STATE: ['HEALTHY']
+
+INSTANCE: ['hw10-web-a']
+HEALTH_STATE: ['HEALTHY']
